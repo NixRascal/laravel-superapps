@@ -27,7 +27,7 @@ Project ini dikonfigurasi untuk berjalan di Docker dengan stack modern:
 #### 1. Clone & Setup
 
 ```bash
-git clone  https://github.com/NixRascal/laravel-superapps
+git clone https://github.com/NixRascal/laravel-superapps
 cd laravel-superapps
 ```
 
