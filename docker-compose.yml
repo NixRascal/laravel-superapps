@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laravel-superapps_php
+    container_name: laravel-superapps_php
+    volumes:
+      - ./:/var/www/html
+      - ./php.ini:/usr/local/etc/php/php.ini:ro
+    expose:
+      - "9000"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: laravel-superapps_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: laravel-superapps
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: super-apps
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: laravel-superapps_phpmyadmin
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  dbdata:
